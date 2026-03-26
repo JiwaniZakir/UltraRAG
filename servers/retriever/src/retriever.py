@@ -271,11 +271,14 @@ class Retriever:
                 app.logger.error(err_msg)
                 raise ImportError(err_msg)
 
+            infinity_cfg = dict(self.cfg)
+            if self.device == "cpu":
+                infinity_cfg.setdefault("bettertransformer", False)
             infinity_engine_args = EngineArgs(
                 model_name_or_path=model_name_or_path,
                 batch_size=self.batch_size,
                 device=self.device,
-                **self.cfg,
+                **infinity_cfg,
             )
             self.model = AsyncEngineArray.from_args([infinity_engine_args])[0]
 
